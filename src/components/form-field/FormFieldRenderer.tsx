@@ -4,6 +4,8 @@ import FormFieldInput from "./FormFieldInput";
 import FormFieldCheckbox from "./FormFieldCheckbox";
 import FormFieldSelect from "./FormFieldSelect";
 import FormFieldPassword from "./FormFieldPassword";
+import FormFieldNumber from "./FormFieldNumber";
+import FormFieldFile from "./FormFieldFile";
 
 export type FormFieldProps = {
   fieldData: {
@@ -12,10 +14,10 @@ export type FormFieldProps = {
     icon?: React.ReactNode;
     inputProps?: React.InputHTMLAttributes<HTMLInputElement>;
     transform?: (value: string) => string;
-    type: "input" | "checkbox" | "select" | "password";
+    type: "input" | "checkbox" | "select" | "password" | "number" | "file";
   };
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  control: any;
+  control?: any;
 };
 
 const fieldComponents = {
@@ -23,6 +25,8 @@ const fieldComponents = {
   checkbox: FormFieldCheckbox,
   select: FormFieldSelect,
   password: FormFieldPassword,
+  number: FormFieldNumber,
+  file: FormFieldFile,
 };
 
 export default function FormFieldRenderer({
