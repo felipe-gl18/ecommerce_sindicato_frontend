@@ -17,9 +17,9 @@ import {
   MoreHorizontalIcon,
   PackageIcon,
 } from "lucide-react";
-import UpdateProductWrapper from "./components/UpdateProductWrapper";
-import DeleteProductWrapper from "./components/DeleteProductWrapper";
+import DeleteProductWrapper from "./components/delete-product/DeleteProductWrapper";
 import { Link } from "react-router-dom";
+import UpdateProductWrapper from "./components/update-product/UpdateProductWrapper";
 
 export const productsColumns: ColumnDef<Product>[] = [
   {
