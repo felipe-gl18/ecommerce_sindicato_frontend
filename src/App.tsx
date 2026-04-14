@@ -1,6 +1,6 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import RegisterForm from "./pages/auth/components/RegisterForm";
-import LoginForm from "./pages/auth/components/LoginForm";
+import RegisterForm from "./pages/auth/components/register-form/RegisterForm";
+import LoginForm from "./pages/auth/components/login-form/LoginForm";
 import HomeLayout from "./pages/home/layout/HomeLayout";
 import Home from "./pages/home/Home";
 import AuthLayout from "./pages/auth/layout/AuthLayout";
