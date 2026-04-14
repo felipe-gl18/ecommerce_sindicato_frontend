@@ -1,4 +1,4 @@
-import AddProductButton from "./AddProductWrapper";
+import AddProductButton from "./add-product/AddProductWrapper";
 
 export default function NoProductsFound() {
   return (
