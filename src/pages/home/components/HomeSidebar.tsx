@@ -21,7 +21,7 @@ import {
 } from "lucide-react";
 import { useAuth } from "../../../contexts/AuthContext";
 import { Link } from "react-router-dom";
-import AddProductButton from "../products/components/AddProductButton";
+import AddProductButton from "../products/components/AddProductWrapper";
 
 export default function HomeSidebar() {
   const { user } = useAuth();
