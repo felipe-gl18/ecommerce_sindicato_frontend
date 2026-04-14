@@ -5,8 +5,8 @@ import { Card, CardContent } from "../../../../components/ui/card";
 import { Badge } from "../../../../components/ui/badge";
 import { useEffect } from "react";
 import { useProducts } from "../../../../contexts/ProductsContext";
-import UpdateProductWrapper from "./UpdateProductWrapper";
-import DeleteProductWrapper from "./DeleteProductWrapper";
+import DeleteProductWrapper from "./delete-product/DeleteProductWrapper";
+import UpdateProductWrapper from "./update-product/UpdateProductWrapper";
 
 export default function ProductDetails() {
   const navigate = useNavigate();
