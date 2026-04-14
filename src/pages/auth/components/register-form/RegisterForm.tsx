@@ -9,12 +9,11 @@ import {
   CardHeader,
   CardTitle,
 } from "../../../../components/ui/card";
-import { Button } from "../../../../components/ui/button";
 import { useAuth } from "../../../../contexts/AuthContext";
 import { useNavigate } from "react-router-dom";
-import { Field } from "../../../../components/ui/field";
 import { register_fields } from "./register-fields";
 import FormFieldRenderer from "../../../../components/form-field/FormFieldRenderer";
+import FormFooter from "../../../../components/FormFooter";
 
 const onlyNumbers = (value: string) => value.replace(/\D/g, "");
 
@@ -76,6 +75,8 @@ export default function RegisterForm() {
     },
   });
 
+  const { formState } = form;
+
   const values = form.watch();
 
   async function onSubmit(data: z.infer<typeof registerFormSchema>) {
@@ -110,14 +111,11 @@ export default function RegisterForm() {
         </form>
       </CardContent>
       <CardFooter>
-        <Field orientation="horizontal" className="w-full flex justify-end">
-          <Button type="button" variant="outline" onClick={() => form.reset()}>
-            Reset
-          </Button>
-          <Button type="submit" variant="default" form="form-register">
-            Submit
-          </Button>
-        </Field>
+        <FormFooter
+          form={form}
+          name="form-register"
+          disabled={formState.isSubmitting}
+        />
       </CardFooter>
     </Card>
   );
