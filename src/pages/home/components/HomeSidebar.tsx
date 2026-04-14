@@ -1,0 +1,131 @@
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarFooter,
+  SidebarGroup,
+  SidebarGroupContent,
+  SidebarGroupLabel,
+  SidebarHeader,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+} from "../../../components/ui/sidebar";
+import {
+  Package,
+  ShoppingCart,
+  LayoutDashboard,
+  Users,
+  Settings,
+  Store,
+  User2Icon,
+} from "lucide-react";
+import { useAuth } from "../../../contexts/AuthContext";
+import { Link } from "react-router-dom";
+import AddProductButton from "../products/components/AddProductButton";
+
+export default function HomeSidebar() {
+  const { user } = useAuth();
+
+  return (
+    <Sidebar>
+      {/* HEADER */}
+      <SidebarHeader>
+        <div className="flex items-center gap-3 px-2 py-2">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gray-900 text-white font-bold">
+            {user?.storeName?.charAt(0) ?? "S"}
+          </div>
+
+          <div className="flex flex-col">
+            <span className="text-sm font-semibold">
+              {user?.storeName ?? "My Store"}
+            </span>
+            <span className="text-xs text-gray-500">Dashboard</span>
+          </div>
+        </div>
+      </SidebarHeader>
+
+      {/* CONTENT */}
+      <SidebarContent>
+        <SidebarGroup>
+          <SidebarGroupLabel>Overview</SidebarGroupLabel>
+          <SidebarGroupContent>
+            <SidebarMenu>
+              <SidebarMenuItem>
+                <SidebarMenuButton>
+                  <LayoutDashboard />
+                  Dashboard
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+
+        <SidebarGroup>
+          <SidebarGroupLabel>Management</SidebarGroupLabel>
+          <SidebarGroupContent>
+            <SidebarMenu>
+              <SidebarMenuItem>
+                <SidebarMenuButton asChild>
+                  <div className="flex justify-between items-center w-full">
+                    <Link className="flex items-center gap-2" to="products">
+                      <Package />
+                      Products
+                    </Link>
+                    <AddProductButton size="icon-xs" />
+                  </div>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+
+              <SidebarMenuItem>
+                <SidebarMenuButton>
+                  <ShoppingCart />
+                  Orders
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+
+              <SidebarMenuItem>
+                <SidebarMenuButton>
+                  <Users />
+                  Customers
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+
+        <SidebarGroup>
+          <SidebarGroupLabel>Store</SidebarGroupLabel>
+          <SidebarGroupContent>
+            <SidebarMenu>
+              <SidebarMenuItem>
+                <SidebarMenuButton>
+                  <Store />
+                  My Store
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+
+              <SidebarMenuItem>
+                <SidebarMenuButton>
+                  <Settings />
+                  Settings
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+      </SidebarContent>
+
+      {/* FOOTER */}
+      <SidebarFooter>
+        <SidebarMenu>
+          <SidebarMenuItem>
+            <SidebarMenuButton>
+              <User2Icon />
+              {user?.username ?? "User"}
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+        </SidebarMenu>
+      </SidebarFooter>
+    </Sidebar>
+  );
+}
