@@ -8,7 +8,6 @@ import {
 import { useAuth } from "../contexts/AuthContext";
 import { apiFetch } from "../lib/api";
 import { toast } from "sonner";
-import { useModal } from "../contexts/ModalContext";
 
 export default function ProductsProvider({
   children,
@@ -16,7 +15,6 @@ export default function ProductsProvider({
   children: React.ReactNode;
 }) {
   const { user } = useAuth();
-  const { openModal, closeModal } = useModal();
 
   const [products, setProducts] = useState<Product[]>([]);
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
@@ -44,32 +42,23 @@ export default function ProductsProvider({
         return;
       }
 
-      try {
-        const result = await apiFetch<{ id: string }>("/products", {
-          method: "POST",
-          body: JSON.stringify(data),
-        });
+      const result = await apiFetch<{ id: string }>("/products", {
+        method: "POST",
+        body: JSON.stringify(data),
+      });
 
-        const formData = new FormData();
-        formData.append("file", file);
+      const formData = new FormData();
+      formData.append("file", file);
 
-        await fetch(`${apiUrl}/products/upload/${result.id}`, {
-          method: "PUT",
-          body: formData,
-          credentials: "include",
-        });
-        toast.success("Product created!");
-        refreshProducts();
-        closeModal();
-      } catch (error: unknown) {
-        if (error instanceof Error) {
-          if (error.message === "Payment account not connected") {
-            openModal("paymentProvider");
-          }
-        }
-      }
+      await fetch(`${apiUrl}/products/upload/${result.id}`, {
+        method: "PUT",
+        body: formData,
+        credentials: "include",
+      });
+      toast.success("Product created!");
+      refreshProducts();
     },
-    [refreshProducts, closeModal, openModal],
+    [refreshProducts],
   );
 
   const updateProduct = useCallback(
@@ -82,39 +71,28 @@ export default function ProductsProvider({
       },
     ) => {
       const apiUrl = import.meta.env.VITE_API_URL;
-      try {
-        const result = await apiFetch<{ id: string }>(
-          `/products/${productId}`,
-          {
-            method: "PUT",
-            body: JSON.stringify(data),
-          },
-        );
 
-        if (file) {
-          const formData = new FormData();
-          formData.append("file", file);
+      const result = await apiFetch<{ id: string }>(`/products/${productId}`, {
+        method: "PUT",
+        body: JSON.stringify(data),
+      });
 
-          await fetch(`${apiUrl}/products/upload/${result.id}`, {
-            method: "PUT",
-            body: formData,
-            credentials: "include",
-          });
-        }
+      if (file) {
+        const formData = new FormData();
+        formData.append("file", file);
 
-        toast.success("Product updated!");
-        refreshProducts();
-        options?.onSuccess?.();
-        closeModal();
-      } catch (error: unknown) {
-        if (error instanceof Error) {
-          if (error.message === "Payment account not connected") {
-            openModal("paymentProvider");
-          }
-        }
+        await fetch(`${apiUrl}/products/upload/${result.id}`, {
+          method: "PUT",
+          body: formData,
+          credentials: "include",
+        });
       }
+
+      toast.success("Product updated!");
+      refreshProducts();
+      options?.onSuccess?.();
     },
-    [refreshProducts, closeModal, openModal],
+    [refreshProducts],
   );
 
   const deleteProduct = useCallback(
