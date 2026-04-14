@@ -1,6 +1,6 @@
 import type { ModalType } from "../contexts/ModalContext";
-import AddProductModal from "../pages/home/products/components/AddProductModal";
-import UpdateProductModal from "../pages/home/products/components/UpdateProductModal";
+import AddProductModal from "../pages/home/products/components/add-product/AddProductModal";
+import UpdateProductModal from "../pages/home/products/components/update-product/UpdateProductModal";
 import PaymentProviderModal from "./PaymentProviderModal";
 
 export default function ModalRenderer({
