@@ -9,12 +9,11 @@ import {
   CardHeader,
   CardTitle,
 } from "../../../../components/ui/card";
-import { Field } from "../../../../components/ui/field";
-import { Button } from "../../../../components/ui/button";
 import { useAuth } from "../../../../contexts/AuthContext";
 import { useNavigate } from "react-router-dom";
 import { login_fields } from "./login-fields";
 import FormFieldRenderer from "../../../../components/form-field/FormFieldRenderer";
+import FormFooter from "../../../../components/FormFooter";
 
 const loginFormSchema = z.object({
   email: z
@@ -39,6 +38,8 @@ export default function LoginForm() {
     },
   });
 
+  const { formState } = form;
+
   async function onSubmit(data: z.infer<typeof loginFormSchema>) {
     await login(data);
     return navigate("/home");
@@ -54,7 +55,7 @@ export default function LoginForm() {
       </CardHeader>
       <CardContent>
         <form
-          id="form-rhf-demo"
+          id="form-login"
           onSubmit={form.handleSubmit(onSubmit)}
           className="space-y-4"
         >
@@ -68,14 +69,11 @@ export default function LoginForm() {
         </form>
       </CardContent>
       <CardFooter>
-        <Field orientation="horizontal" className="w-full flex justify-end">
-          <Button type="button" variant="outline" onClick={() => form.reset()}>
-            Reset
-          </Button>
-          <Button type="submit" variant="default" form="form-rhf-demo">
-            Submit
-          </Button>
-        </Field>
+        <FormFooter
+          form={form}
+          disabled={formState.isSubmitting}
+          name="form-login"
+        />
       </CardFooter>
     </Card>
   );
