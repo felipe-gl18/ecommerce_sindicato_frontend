@@ -20,10 +20,11 @@ import {
   User2Icon,
 } from "lucide-react";
 import { useAuth } from "../../../contexts/AuthContext";
-import { Link } from "react-router-dom";
-import AddProductButton from "../products/components/add-product/AddProductWrapper";
+import { Link, useNavigate } from "react-router-dom";
+import AddProductWrapper from "../products/components/add-product/AddProductWrapper";
 
 export default function HomeSidebar() {
+  const navigate = useNavigate();
   const { user } = useAuth();
 
   return (
@@ -71,7 +72,14 @@ export default function HomeSidebar() {
                       <Package />
                       Products
                     </Link>
-                    <AddProductButton size="icon-xs" />
+                    <AddProductWrapper
+                      size="icon-xs"
+                      options={{
+                        onSuccess: (id?: string) => {
+                          navigate(`/home/products/${id}`);
+                        },
+                      }}
+                    />
                   </div>
                 </SidebarMenuButton>
               </SidebarMenuItem>
@@ -99,8 +107,12 @@ export default function HomeSidebar() {
             <SidebarMenu>
               <SidebarMenuItem>
                 <SidebarMenuButton>
-                  <Store />
-                  My Store
+                  <div className="flex justify-between items-center w-full">
+                    <Link className="flex items-center gap-2" to="my-store">
+                      <Store />
+                      My Store
+                    </Link>
+                  </div>
                 </SidebarMenuButton>
               </SidebarMenuItem>
 
