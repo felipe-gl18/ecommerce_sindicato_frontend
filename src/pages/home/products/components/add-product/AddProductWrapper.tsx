@@ -2,8 +2,9 @@ import { PlusIcon } from "lucide-react";
 import { useModal } from "../../../../../contexts/ModalContext";
 import { Button } from "../../../../../components/ui/button";
 
-export default function AddProductButton({
+export default function AddProductWrapper({
   size,
+  options,
 }: {
   size:
     | "default"
@@ -16,6 +17,9 @@ export default function AddProductButton({
     | "icon-lg"
     | null
     | undefined;
+  options?: {
+    onSuccess?: (param?: string) => void;
+  };
 }) {
   const { openModal } = useModal();
 
@@ -23,7 +27,7 @@ export default function AddProductButton({
     <Button
       variant="outline"
       size={size}
-      onClick={() => openModal("addProduct")}
+      onClick={() => openModal("addProduct", options)}
     >
       <PlusIcon />
     </Button>
