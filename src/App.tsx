@@ -12,6 +12,7 @@ import AuthProvider from "./providers/AuthProvider";
 import { ModalProvider } from "./providers/ModalProvider";
 import ProductDetails from "./pages/home/products/components/ProductDetails";
 import PaymentProviderProvider from "./providers/PaymentProviderProvider";
+import Store from "./pages/home/store/Store";
 
 function App() {
   return (
@@ -38,6 +39,11 @@ function App() {
                     <Route index element={<Home />} />
                     <Route path="products" element={<Products />} />
                     <Route path="products/:id" element={<ProductDetails />} />
+                    <Route path="orders" element={<Products />} />
+                    <Route path="orders/:id" element={<Products />} />
+                    <Route path="customers" element={<Products />} />
+                    <Route path="customers/:id" element={<Products />} />
+                    <Route path="my-store" element={<Store />} />
                   </Route>
                 </Route>
               </Routes>
