@@ -5,13 +5,14 @@ export type ModalType =
   | "deleteProduct"
   | "updateProduct"
   | "addProduct"
+  | "updateStore"
   | null;
 
 type modalContextType = {
   openModal: (
     type: ModalType,
     options?: {
-      onSuccess?: () => void;
+      onSuccess?: (param?: string) => void;
     },
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     data?: any,
