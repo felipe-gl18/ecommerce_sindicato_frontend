@@ -31,7 +31,13 @@ type ProductsContextType = {
   setProducts: React.Dispatch<React.SetStateAction<Product[]>>;
   refreshProducts: () => Promise<void>;
   refreshProduct: (productId: string) => Promise<void>;
-  addProduct: (data: AddProduct, file: File | null) => Promise<void>;
+  addProduct: (
+    data: AddProduct,
+    file: File | null,
+    options?: {
+      onSuccess?: () => void;
+    },
+  ) => Promise<void>;
   updateProduct: (
     data: UpdateProduct,
     file: File | null,
