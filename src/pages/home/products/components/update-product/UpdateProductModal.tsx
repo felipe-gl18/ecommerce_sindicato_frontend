@@ -23,7 +23,7 @@ export default function UpdateProductModal({
     };
   };
   options?: {
-    onSuccess?: () => void;
+    onSuccess?: (param?: string) => void;
   };
 }) {
   return (
