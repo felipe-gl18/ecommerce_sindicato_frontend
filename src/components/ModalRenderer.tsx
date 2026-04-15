@@ -1,6 +1,7 @@
 import type { ModalType } from "../contexts/ModalContext";
 import AddProductModal from "../pages/home/products/components/add-product/AddProductModal";
 import UpdateProductModal from "../pages/home/products/components/update-product/UpdateProductModal";
+import UpdateStoreModal from "../pages/home/store/update-store/UpdateStoreModal";
 import PaymentProviderModal from "./PaymentProviderModal";
 
 export default function ModalRenderer({
@@ -10,7 +11,7 @@ export default function ModalRenderer({
   modal: {
     type: ModalType;
     options?: {
-      onSuccess?: () => void;
+      onSuccess?: (param?: string) => void;
     };
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     data?: any;
@@ -22,7 +23,7 @@ export default function ModalRenderer({
       return <PaymentProviderModal onClose={closeModal} />;
 
     case "addProduct":
-      return <AddProductModal onClose={closeModal} />;
+      return <AddProductModal onClose={closeModal} options={modal.options} />;
 
     case "updateProduct":
       return (
@@ -32,6 +33,9 @@ export default function ModalRenderer({
           data={modal.data}
         />
       );
+
+    case "updateStore":
+      return <UpdateStoreModal onClose={closeModal} />;
 
     default:
       return null;
