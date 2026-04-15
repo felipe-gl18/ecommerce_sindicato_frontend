@@ -34,7 +34,13 @@ export default function ProductsProvider({
   }, [user?.storeSlug]);
 
   const addProduct = useCallback(
-    async (data: AddProduct, file: File | null) => {
+    async (
+      data: AddProduct,
+      file: File | null,
+      options?: {
+        onSuccess?: (param?: string) => void;
+      },
+    ) => {
       const apiUrl = import.meta.env.VITE_API_URL;
 
       if (!file) {
@@ -55,8 +61,10 @@ export default function ProductsProvider({
         body: formData,
         credentials: "include",
       });
+
       toast.success("Product created!");
       refreshProducts();
+      options?.onSuccess?.(result.id);
     },
     [refreshProducts],
   );
