@@ -6,7 +6,7 @@ export function ModalProvider({ children }: { children: React.ReactNode }) {
   const [modal, setModal] = useState<{
     type: ModalType;
     options?: {
-      onSuccess?: () => void;
+      onSuccess?: (param?: string) => void;
     };
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     data?: any;
