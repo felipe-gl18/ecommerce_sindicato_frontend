@@ -3,6 +3,7 @@ import {
   AuthContext,
   type LoginData,
   type RegisterData,
+  type UpdateData,
   type User,
 } from "../contexts/AuthContext";
 import { apiFetch } from "../lib/api";
@@ -45,9 +46,16 @@ export default function AuthProvider({
     return response;
   }, []);
 
+  const update = useCallback(async (data: UpdateData) => {
+    await apiFetch("/auth/update", {
+      method: "PUT",
+      body: JSON.stringify(data),
+    });
+  }, []);
+
   return (
     <AuthContext.Provider
-      value={{ user, refreshUser, login, register, loading }}
+      value={{ user, refreshUser, login, register, update, loading }}
     >
       {children}
     </AuthContext.Provider>
