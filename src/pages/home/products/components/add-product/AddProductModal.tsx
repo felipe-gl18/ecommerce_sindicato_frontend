@@ -7,7 +7,15 @@ import {
 } from "../../../../../components/ui/dialog";
 import AddProductForm from "./AddProductForm";
 
-export default function AddProductModal({ onClose }: { onClose: () => void }) {
+export default function AddProductModal({
+  onClose,
+  options,
+}: {
+  onClose: () => void;
+  options?: {
+    onSuccess?: (param?: string) => void;
+  };
+}) {
   return (
     <Dialog open onOpenChange={onClose}>
       <DialogContent>
@@ -20,7 +28,7 @@ export default function AddProductModal({ onClose }: { onClose: () => void }) {
             </DialogDescription>
           </div>
         </DialogHeader>
-        <AddProductForm />
+        <AddProductForm options={options} />
       </DialogContent>
     </Dialog>
   );
