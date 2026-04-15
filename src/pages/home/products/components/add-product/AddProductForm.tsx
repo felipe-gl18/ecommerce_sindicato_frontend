@@ -21,7 +21,13 @@ const addProductFormSchema = z.object({
   file: z.any().optional(),
 });
 
-export default function AddProductForm() {
+export default function AddProductForm({
+  options,
+}: {
+  options?: {
+    onSuccess?: () => void;
+  };
+}) {
   const { openModal, closeModal } = useModal();
   const { addProduct } = useProducts();
 
@@ -41,7 +47,7 @@ export default function AddProductForm() {
   async function onSubmit(data: z.infer<typeof addProductFormSchema>) {
     const { file, ...rest } = data;
     try {
-      await addProduct(rest, file);
+      await addProduct(rest, file, options);
     } catch (error) {
       if (error instanceof Error) {
         if (error.message === "Payment account not connected") {
