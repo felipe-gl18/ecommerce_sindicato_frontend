@@ -6,6 +6,8 @@ export type User = {
   isSelling: boolean;
   storeName: string;
   storeSlug: string;
+  postalCode: string;
+  cpfCnpj: string;
 };
 
 export type LoginData = {
@@ -24,6 +26,14 @@ export type RegisterData = {
   billingType?: "PIX" | "CREDIT_CARD" | undefined;
 };
 
+export type UpdateData = {
+  username: string;
+  email: string;
+  cpfCnpj: string;
+  postalCode: string;
+  storeName?: string | undefined;
+};
+
 type AuthContextType = {
   user: User | null;
   refreshUser: () => Promise<void>;
@@ -32,6 +42,7 @@ type AuthContextType = {
     invoiceUrl: string;
     isSelling: boolean;
   }>;
+  update: (data: UpdateData) => Promise<void>;
   loading: boolean;
 };
 
@@ -45,6 +56,7 @@ export const AuthContext = createContext<AuthContextType>({
       isSelling: false,
     };
   },
+  update: async () => {},
   loading: true,
 });
 
