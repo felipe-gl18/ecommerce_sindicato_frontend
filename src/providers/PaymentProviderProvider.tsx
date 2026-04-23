@@ -4,6 +4,7 @@ import {
   type PaymentProvider,
 } from "../contexts/PaymentProviderContext";
 import { apiFetch } from "../lib/api";
+import { toast } from "sonner";
 
 export default function PaymentProviderProvider({
   children,
@@ -22,6 +23,7 @@ export default function PaymentProviderProvider({
       method: "POST",
       body: JSON.stringify(data),
     });
+    toast.success("Payment provider registered!");
   }, []);
 
   return (
