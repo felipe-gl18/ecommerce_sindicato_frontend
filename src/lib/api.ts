@@ -23,7 +23,13 @@ export async function apiFetch<T>(
   }
 
   if (!response.ok) {
-    throw data ?? { message: "Unknown error" };
+    const message =
+      data?.message ||
+      data?.error ||
+      `Request failed with status ${response.status}`;
+
+    // ✅ SEMPRE lança Error
+    throw new Error(message);
   }
 
   return data as T;
