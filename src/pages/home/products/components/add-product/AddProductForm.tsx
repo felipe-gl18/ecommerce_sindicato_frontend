@@ -6,6 +6,7 @@ import { add_products_fields } from "./add-products-fields";
 import FormFieldRenderer from "../../../../../components/form-field/FormFieldRenderer";
 import FormFooter from "../../../../../components/FormFooter";
 import { useModal } from "../../../../../contexts/ModalContext";
+import { toast } from "sonner";
 
 const addProductFormSchema = z.object({
   name: z
@@ -48,14 +49,13 @@ export default function AddProductForm({
     const { file, ...rest } = data;
     try {
       await addProduct(rest, file, options);
+      closeModal();
     } catch (error) {
       if (error instanceof Error) {
-        if (error.message === "Payment account not connected") {
+        toast.error(error.message);
+        if (error.message === "Payment account not connected")
           openModal("paymentProvider");
-        }
       }
-    } finally {
-      closeModal();
     }
   }
 
