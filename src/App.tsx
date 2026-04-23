@@ -13,42 +13,54 @@ import { ModalProvider } from "./providers/ModalProvider";
 import ProductDetails from "./pages/home/products/components/ProductDetails";
 import PaymentProviderProvider from "./providers/PaymentProviderProvider";
 import Store from "./pages/home/store/Store";
+import OrdersProvider from "./providers/OrdersProvider";
+import Orders from "./pages/home/orders/components/Orders";
+import ClientsProvider from "./providers/ClientsProvider";
+import Clients from "./pages/home/clients/components/Clients";
+import OrderDetails from "./pages/home/orders/components/OrderDetails";
 
 function App() {
   return (
     <AuthProvider>
       <PaymentProviderProvider>
         <ProductsProvider>
-          <ModalProvider>
-            <BrowserRouter>
-              <Routes>
-                <Route>
-                  <Route path="/auth" element={<AuthLayout />}>
-                    <Route path="register" element={<RegisterForm />} />
-                    <Route path="login" element={<LoginForm />} />
-                  </Route>
-                  <Route path="/payment" element={<Payment />} />
-                  <Route
-                    path="/home"
-                    element={
-                      <ProtectedRoute>
-                        <HomeLayout />
-                      </ProtectedRoute>
-                    }
-                  >
-                    <Route index element={<Home />} />
-                    <Route path="products" element={<Products />} />
-                    <Route path="products/:id" element={<ProductDetails />} />
-                    <Route path="orders" element={<Products />} />
-                    <Route path="orders/:id" element={<Products />} />
-                    <Route path="customers" element={<Products />} />
-                    <Route path="customers/:id" element={<Products />} />
-                    <Route path="my-store" element={<Store />} />
-                  </Route>
-                </Route>
-              </Routes>
-            </BrowserRouter>
-          </ModalProvider>
+          <OrdersProvider>
+            <ClientsProvider>
+              <ModalProvider>
+                <BrowserRouter>
+                  <Routes>
+                    <Route>
+                      <Route path="/auth" element={<AuthLayout />}>
+                        <Route path="register" element={<RegisterForm />} />
+                        <Route path="login" element={<LoginForm />} />
+                      </Route>
+                      <Route path="/payment" element={<Payment />} />
+                      <Route
+                        path="/home"
+                        element={
+                          <ProtectedRoute>
+                            <HomeLayout />
+                          </ProtectedRoute>
+                        }
+                      >
+                        <Route index element={<Home />} />
+                        <Route path="products" element={<Products />} />
+                        <Route
+                          path="products/:id"
+                          element={<ProductDetails />}
+                        />
+                        <Route path="orders" element={<Orders />} />
+                        <Route path="orders/:id" element={<OrderDetails />} />
+                        <Route path="clients" element={<Clients />} />
+                        <Route path="clients/:id" element={<Products />} />
+                        <Route path="my-store" element={<Store />} />
+                      </Route>
+                    </Route>
+                  </Routes>
+                </BrowserRouter>
+              </ModalProvider>
+            </ClientsProvider>
+          </OrdersProvider>
         </ProductsProvider>
       </PaymentProviderProvider>
     </AuthProvider>
