@@ -54,7 +54,7 @@ export function DataTable<TData, TValue>({
       <div className="relative flex items-center py-4">
         <SearchIcon className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4" />
         <Input
-          placeholder="Filter products"
+          placeholder="Filter items..."
           value={(table.getColumn("name")?.getFilterValue() as string) ?? ""}
           onChange={(event) =>
             table.getColumn("name")?.setFilterValue(event.target.value)
