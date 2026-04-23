@@ -18,8 +18,9 @@ import {
 } from "./ui/select";
 import { BanknoteIcon, KeyIcon } from "lucide-react";
 import { Input } from "./ui/input";
-import { Button } from "./ui/button";
 import { usePaymentProvider } from "../contexts/PaymentProviderContext";
+import FormFooter from "./FormFooter";
+import { useModal } from "../contexts/ModalContext";
 
 const paymentProviderSchema = z.object({
   provider: z.enum(["ASAASTransfer"]),
@@ -27,6 +28,7 @@ const paymentProviderSchema = z.object({
 });
 
 export default function PaymentProviderForm() {
+  const { closeModal } = useModal();
   const { addPaymentProvider } = usePaymentProvider();
 
   const form = useForm<z.infer<typeof paymentProviderSchema>>({
@@ -37,8 +39,15 @@ export default function PaymentProviderForm() {
     },
   });
 
+  const { formState } = form;
+
   async function onSubmit(data: z.infer<typeof paymentProviderSchema>) {
-    await addPaymentProvider(data);
+    try {
+      await addPaymentProvider(data);
+      closeModal();
+    } catch (error) {
+      if (error instanceof Error) console.log(error);
+    }
   }
 
   return (
@@ -124,14 +133,11 @@ export default function PaymentProviderForm() {
         />
       </FieldGroup>
 
-      <Field orientation="horizontal" className="w-full flex justify-end">
-        <Button type="button" variant="outline" onClick={() => form.reset()}>
-          Reset
-        </Button>
-        <Button type="submit" variant="default" form="form-payment-provider">
-          Add
-        </Button>
-      </Field>
+      <FormFooter
+        form={form}
+        disabled={formState.isSubmitting}
+        name="form-payment-provider"
+      />
     </form>
   );
 }
