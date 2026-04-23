@@ -44,8 +44,7 @@ export default function ProductsProvider({
       const apiUrl = import.meta.env.VITE_API_URL;
 
       if (!file) {
-        toast.error("Please, provide a photo of your product");
-        return;
+        throw new Error("Please, provide a photo of your product");
       }
 
       const result = await apiFetch<{ id: string }>("/products", {
