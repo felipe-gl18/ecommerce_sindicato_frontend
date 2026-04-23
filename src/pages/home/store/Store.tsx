@@ -53,10 +53,10 @@ export default function Store() {
 
         <button
           className="flex flex-col items-center justify-center gap-2 p-3 rounded-xl border bg-white hover:bg-gray-50 transition cursor-pointer"
-          onClick={() => handleRedirect("/home/customers")}
+          onClick={() => handleRedirect("/home/clients")}
         >
           <UsersIcon size={18} />
-          <span className="text-xs font-medium text-gray-600">Customers</span>
+          <span className="text-xs font-medium text-gray-600">Clients</span>
         </button>
 
         <button
