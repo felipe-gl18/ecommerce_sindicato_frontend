@@ -51,14 +51,9 @@ export default function UpdateProductForm({
     const { file, ...rest } = data;
     try {
       await updateProduct(rest, file, productId, options);
-    } catch (error) {
-      if (error instanceof Error) {
-        if (error.message === "Payment account not connected") {
-          openModal("paymentProvider");
-        }
-      }
-    } finally {
       closeModal();
+    } catch (error) {
+      if (error instanceof Error && error.message) openModal("paymentProvider");
     }
   }
 
