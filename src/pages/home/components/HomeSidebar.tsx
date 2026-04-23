@@ -86,15 +86,23 @@ export default function HomeSidebar() {
 
               <SidebarMenuItem>
                 <SidebarMenuButton>
-                  <ShoppingCart />
-                  Orders
+                  <div className="flex justify-between items-center w-full">
+                    <Link className="flex items-center gap-2" to="orders">
+                      <ShoppingCart />
+                      Orders
+                    </Link>
+                  </div>
                 </SidebarMenuButton>
               </SidebarMenuItem>
 
               <SidebarMenuItem>
                 <SidebarMenuButton>
-                  <Users />
-                  Customers
+                  <div className="flex justify-between items-center w-full">
+                    <Link className="flex items-center gap-2" to="clients">
+                      <Users />
+                      Clients
+                    </Link>
+                  </div>
                 </SidebarMenuButton>
               </SidebarMenuItem>
             </SidebarMenu>
