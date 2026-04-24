@@ -128,8 +128,12 @@ export default function HomeSidebar() {
 
               <SidebarMenuItem>
                 <SidebarMenuButton>
-                  <Settings />
-                  Settings
+                  <div className="flex justify-between items-center w-full">
+                    <Link className="flex items-center gap-2" to="settings">
+                      <Settings />
+                      Settings
+                    </Link>
+                  </div>
                 </SidebarMenuButton>
               </SidebarMenuItem>
             </SidebarMenu>
