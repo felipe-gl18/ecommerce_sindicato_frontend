@@ -4,7 +4,7 @@ import AddProductWrapper from "../products/components/add-product/AddProductWrap
 import UpdateStoreWrapper from "./update-store/UpdateStoreWrapper";
 import { useNavigate } from "react-router-dom";
 import Dashboard from "../dashboard/Dashboard";
-import { Separator } from "../../../components/ui/separator";
+import SectionSeparator from "../../../components/SectionSeparator";
 
 export default function Store() {
   const navigate = useNavigate();
@@ -16,6 +16,8 @@ export default function Store() {
 
   return (
     <div className="w-full flex flex-col justify-center items-center gap-8 px-2 py-8">
+      <SectionSeparator label="Quick actions" />
+
       <div className="relative">
         <div className="flex h-16 w-16 items-center justify-center rounded-xl bg-gray-900 text-white font-bold text-3xl">
           {user?.storeName?.charAt(0) ?? "S"}
@@ -70,7 +72,8 @@ export default function Store() {
         </button>
       </div>
 
-      <Separator />
+      <SectionSeparator label="Overview" />
+
       <div className="w-5/6">
         <Dashboard />
       </div>
