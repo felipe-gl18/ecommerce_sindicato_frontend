@@ -52,9 +52,11 @@ export default function HomeSidebar() {
           <SidebarGroupContent>
             <SidebarMenu>
               <SidebarMenuItem>
-                <SidebarMenuButton>
-                  <LayoutDashboard />
-                  Dashboard
+                <SidebarMenuButton asChild>
+                  <Link className="flex items-center gap-2" to="/home">
+                    <LayoutDashboard />
+                    Dashboard
+                  </Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>
             </SidebarMenu>
