@@ -18,6 +18,7 @@ import Orders from "./pages/home/orders/components/Orders";
 import ClientsProvider from "./providers/ClientsProvider";
 import Clients from "./pages/home/clients/components/Clients";
 import OrderDetails from "./pages/home/orders/components/OrderDetails";
+import DashboardProvider from "./providers/DashboardProvider";
 
 function App() {
   return (
@@ -26,39 +27,41 @@ function App() {
         <ProductsProvider>
           <OrdersProvider>
             <ClientsProvider>
-              <ModalProvider>
-                <BrowserRouter>
-                  <Routes>
-                    <Route>
-                      <Route path="/auth" element={<AuthLayout />}>
-                        <Route path="register" element={<RegisterForm />} />
-                        <Route path="login" element={<LoginForm />} />
-                      </Route>
-                      <Route path="/payment" element={<Payment />} />
-                      <Route
-                        path="/home"
-                        element={
-                          <ProtectedRoute>
-                            <HomeLayout />
-                          </ProtectedRoute>
-                        }
-                      >
-                        <Route index element={<Home />} />
-                        <Route path="products" element={<Products />} />
+              <DashboardProvider>
+                <ModalProvider>
+                  <BrowserRouter>
+                    <Routes>
+                      <Route>
+                        <Route path="/auth" element={<AuthLayout />}>
+                          <Route path="register" element={<RegisterForm />} />
+                          <Route path="login" element={<LoginForm />} />
+                        </Route>
+                        <Route path="/payment" element={<Payment />} />
                         <Route
-                          path="products/:id"
-                          element={<ProductDetails />}
-                        />
-                        <Route path="orders" element={<Orders />} />
-                        <Route path="orders/:id" element={<OrderDetails />} />
-                        <Route path="clients" element={<Clients />} />
-                        <Route path="clients/:id" element={<Products />} />
-                        <Route path="my-store" element={<Store />} />
+                          path="/home"
+                          element={
+                            <ProtectedRoute>
+                              <HomeLayout />
+                            </ProtectedRoute>
+                          }
+                        >
+                          <Route index element={<Home />} />
+                          <Route path="products" element={<Products />} />
+                          <Route
+                            path="products/:id"
+                            element={<ProductDetails />}
+                          />
+                          <Route path="orders" element={<Orders />} />
+                          <Route path="orders/:id" element={<OrderDetails />} />
+                          <Route path="clients" element={<Clients />} />
+                          <Route path="clients/:id" element={<Products />} />
+                          <Route path="my-store" element={<Store />} />
+                        </Route>
                       </Route>
-                    </Route>
-                  </Routes>
-                </BrowserRouter>
-              </ModalProvider>
+                    </Routes>
+                  </BrowserRouter>
+                </ModalProvider>
+              </DashboardProvider>
             </ClientsProvider>
           </OrdersProvider>
         </ProductsProvider>
