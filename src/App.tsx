@@ -19,6 +19,7 @@ import ClientsProvider from "./providers/ClientsProvider";
 import Clients from "./pages/home/clients/components/Clients";
 import OrderDetails from "./pages/home/orders/components/OrderDetails";
 import DashboardProvider from "./providers/DashboardProvider";
+import Settings from "./pages/home/settings/Settings";
 
 function App() {
   return (
@@ -56,6 +57,7 @@ function App() {
                           <Route path="clients" element={<Clients />} />
                           <Route path="clients/:id" element={<Products />} />
                           <Route path="my-store" element={<Store />} />
+                          <Route path="settings" element={<Settings />} />
                         </Route>
                       </Route>
                     </Routes>
