@@ -24,7 +24,7 @@ import { useModal } from "../contexts/ModalContext";
 
 const paymentProviderSchema = z.object({
   provider: z.enum(["ASAASTransfer"]),
-  apiKey: z.string(),
+  apiKey: z.string().min(10, "Please provider a valid API KEY"),
 });
 
 export default function PaymentProviderForm() {
@@ -118,7 +118,7 @@ export default function PaymentProviderForm() {
                   id="form-payment-provider-apikey"
                   aria-invalid={fieldState.invalid}
                   placeholder="A1ioo13ioi310i10i0i01"
-                  autoComplete="on"
+                  autoComplete="off"
                   className="pl-10"
                 />
               </div>
