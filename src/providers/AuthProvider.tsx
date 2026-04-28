@@ -65,6 +65,18 @@ export default function AuthProvider({
     }
   }, []);
 
+  const deleteAccount = useCallback(async () => {
+    setLoading(true);
+    try {
+      await apiFetch("/auth/delete", {
+        method: "DELETE",
+      });
+      toast.success(`Account deleted successfully!`);
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
   const requestPasswordChange = useCallback(
     async (email?: string) => {
       setLoading(true);
@@ -112,6 +124,7 @@ export default function AuthProvider({
         requestPasswordChange,
         recoverPassword,
         logout,
+        deleteAccount,
       }}
     >
       {children}
