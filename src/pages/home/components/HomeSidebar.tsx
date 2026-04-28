@@ -22,6 +22,7 @@ import {
 import { useAuth } from "../../../contexts/AuthContext";
 import { Link, useNavigate } from "react-router-dom";
 import AddProductWrapper from "../products/components/add-product/AddProductWrapper";
+import LogoutButton from "./LogoutButton";
 
 export default function HomeSidebar() {
   const navigate = useNavigate();
@@ -145,9 +146,12 @@ export default function HomeSidebar() {
       <SidebarFooter>
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton>
-              <User2Icon />
-              {user?.username ?? "User"}
+            <SidebarMenuButton className="flex justify-between">
+              <div className="flex justify-center items-center gap-2">
+                <User2Icon />
+                {user?.username ?? "User"}
+              </div>
+              <LogoutButton />
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
