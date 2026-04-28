@@ -46,6 +46,7 @@ type AuthContextType = {
   requestPasswordChange: (email?: string) => Promise<void>;
   recoverPassword: (token: string, password: string) => Promise<void>;
   logout: () => Promise<void>;
+  deleteAccount: () => Promise<void>;
   loading: boolean;
 };
 
@@ -63,6 +64,7 @@ export const AuthContext = createContext<AuthContextType>({
   requestPasswordChange: async () => {},
   recoverPassword: async () => {},
   logout: async () => {},
+  deleteAccount: async () => {},
   loading: true,
 });
 
