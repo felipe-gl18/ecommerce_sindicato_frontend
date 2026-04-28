@@ -9,10 +9,7 @@ export function ProtectedRoute({ children }: { children: React.ReactNode }) {
     refreshUser();
   }, [refreshUser]);
 
-  if (loading) {
-    return <div>Loading...</div>;
-  }
-  if (!user) return <Navigate to="/auth/login" />;
+  if (!user && !loading) return <Navigate to="/auth/login" />;
 
   return children;
 }
