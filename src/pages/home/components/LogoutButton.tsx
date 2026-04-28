@@ -3,11 +3,17 @@ import { Button } from "../../../components/ui/button";
 import { useAuth } from "../../../contexts/AuthContext";
 
 export default function LogoutButton() {
-  const { logout } = useAuth();
+  const { logout, loading } = useAuth();
   return (
-    <Button variant="ghost" size="sm" className="" onClick={logout}>
+    <Button
+      disabled={loading}
+      variant="ghost"
+      size="sm"
+      className=""
+      onClick={logout}
+    >
       <LogOutIcon />
-      Logout
+      {loading ? "Logging out..." : "Logout"}
     </Button>
   );
 }
