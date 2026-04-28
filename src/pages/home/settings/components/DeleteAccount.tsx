@@ -12,8 +12,16 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "../../../../components/ui/alert-dialog";
+import { useAuth } from "../../../../contexts/AuthContext";
 
 export default function DeleteAccount() {
+  const { logout, deleteAccount, loading } = useAuth();
+
+  const handleDeleteAccount = async () => {
+    await deleteAccount();
+    await logout();
+  };
+
   return (
     <AlertDialog>
       <AlertDialogTrigger asChild>
@@ -37,8 +45,13 @@ export default function DeleteAccount() {
           <AlertDialogCancel size="default" variant="outline">
             Cancel
           </AlertDialogCancel>
-          <AlertDialogAction size="default" variant="destructive">
-            Delete
+          <AlertDialogAction
+            onClick={handleDeleteAccount}
+            size="default"
+            variant="destructive"
+            disabled={loading}
+          >
+            {loading ? "Deleting..." : "Delete"}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
