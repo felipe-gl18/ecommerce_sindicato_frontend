@@ -20,6 +20,8 @@ import Clients from "./pages/home/clients/components/Clients";
 import OrderDetails from "./pages/home/orders/components/OrderDetails";
 import DashboardProvider from "./providers/DashboardProvider";
 import Settings from "./pages/home/settings/Settings";
+import RouteNotFound from "./components/RouteNotFound";
+import RecoverPassword from "./pages/recover-password/RecoverPassword";
 
 function App() {
   return (
@@ -59,6 +61,11 @@ function App() {
                           <Route path="my-store" element={<Store />} />
                           <Route path="settings" element={<Settings />} />
                         </Route>
+                        <Route
+                          path="/recover-password/:token"
+                          element={<RecoverPassword />}
+                        />
+                        <Route path="*" element={<RouteNotFound />} />
                       </Route>
                     </Routes>
                   </BrowserRouter>
