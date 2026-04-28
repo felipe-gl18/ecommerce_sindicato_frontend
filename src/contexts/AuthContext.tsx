@@ -43,6 +43,9 @@ type AuthContextType = {
     isSelling: boolean;
   }>;
   update: (data: UpdateData) => Promise<void>;
+  requestPasswordChange: (email?: string) => Promise<void>;
+  recoverPassword: (token: string, password: string) => Promise<void>;
+  logout: () => Promise<void>;
   loading: boolean;
 };
 
@@ -57,6 +60,9 @@ export const AuthContext = createContext<AuthContextType>({
     };
   },
   update: async () => {},
+  requestPasswordChange: async () => {},
+  recoverPassword: async () => {},
+  logout: async () => {},
   loading: true,
 });
 
