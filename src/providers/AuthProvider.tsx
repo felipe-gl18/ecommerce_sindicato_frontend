@@ -53,9 +53,66 @@ export default function AuthProvider({
     });
   }, []);
 
+  const logout = useCallback(async () => {
+    setLoading(true);
+    try {
+      await apiFetch("/auth/logout", {
+        method: "POST",
+      });
+      toast.success(`Logged out successfully!`);
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  const requestPasswordChange = useCallback(
+    async (email?: string) => {
+      setLoading(true);
+      try {
+        await apiFetch("/auth/send-password-recovery-email", {
+          method: "PUT",
+          body: JSON.stringify({ email: email || user?.email }),
+        });
+        toast.success(`Email sent to ${email || user?.email}`);
+      } finally {
+        setLoading(false);
+      }
+    },
+    [user?.email],
+  );
+
+  const recoverPassword = useCallback(
+    async (token: string, password: string) => {
+      setLoading(true);
+      try {
+        await apiFetch("/auth/recover-password", {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+          method: "PUT",
+          body: JSON.stringify({ password }),
+        });
+        toast.success(`Password changed successfully!`);
+      } finally {
+        setLoading(false);
+      }
+    },
+    [],
+  );
+
   return (
     <AuthContext.Provider
-      value={{ user, refreshUser, login, register, update, loading }}
+      value={{
+        user,
+        refreshUser,
+        login,
+        register,
+        update,
+        loading,
+        requestPasswordChange,
+        recoverPassword,
+        logout,
+      }}
     >
       {children}
     </AuthContext.Provider>
