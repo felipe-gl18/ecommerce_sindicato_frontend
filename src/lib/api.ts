@@ -4,13 +4,13 @@ export async function apiFetch<T>(
 ): Promise<T> {
   const apiURL = import.meta.env.VITE_API_URL;
   const response = await fetch(`${apiURL}${path}`, {
+    ...options,
     credentials: "include",
     headers: {
       accept: "application/json",
       "content-type": "application/json",
-      ...options?.headers,
+      ...(options?.headers || {}),
     },
-    ...options,
   });
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
