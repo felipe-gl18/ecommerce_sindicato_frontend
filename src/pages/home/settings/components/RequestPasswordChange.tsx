@@ -12,14 +12,25 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "../../../../components/ui/alert-dialog";
+import { useAuth } from "../../../../contexts/AuthContext";
+import { useNavigate } from "react-router-dom";
 
 export default function RequestPasswordChange() {
+  const navigate = useNavigate();
+  const { requestPasswordChange, loading, logout } = useAuth();
+
+  const handleRequestPasswordChange = async () => {
+    await requestPasswordChange();
+    await logout();
+    navigate("/auth/login");
+  };
+
   return (
     <AlertDialog>
       <AlertDialogTrigger asChild>
-        <Button variant="outline" className="p-2">
+        <Button variant="outline" className="p-2" disabled={loading}>
           <LockIcon />
-          Change password
+          {loading ? "Sending email..." : "Change password"}
         </Button>
       </AlertDialogTrigger>
       <AlertDialogContent size="sm">
@@ -37,7 +48,11 @@ export default function RequestPasswordChange() {
           <AlertDialogCancel size="default" variant="outline">
             Cancel
           </AlertDialogCancel>
-          <AlertDialogAction size="default" variant="default">
+          <AlertDialogAction
+            onClick={handleRequestPasswordChange}
+            size="default"
+            variant="default"
+          >
             Request
           </AlertDialogAction>
         </AlertDialogFooter>
