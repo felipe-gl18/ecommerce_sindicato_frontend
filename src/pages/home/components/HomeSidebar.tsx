@@ -146,12 +146,14 @@ export default function HomeSidebar() {
       <SidebarFooter>
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton className="flex justify-between">
-              <div className="flex justify-center items-center gap-2">
-                <User2Icon />
-                {user?.username ?? "User"}
+            <SidebarMenuButton className="flex justify-between" asChild>
+              <div>
+                <div className="flex justify-center items-center gap-2">
+                  <User2Icon />
+                  {user?.username ?? "User"}
+                </div>
+                <LogoutButton />
               </div>
-              <LogoutButton />
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
