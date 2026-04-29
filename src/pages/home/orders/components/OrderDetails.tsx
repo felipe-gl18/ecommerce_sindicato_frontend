@@ -138,7 +138,7 @@ export default function OrderDetails() {
           <Carousel>
             <CarouselContent className="-ml-2">
               {selectedOrder.items.map((item) => (
-                <CarouselItem key={item.id} className="pl-2">
+                <CarouselItem key={item.id} className="w-[168px] pl-2">
                   <div className="h-full rounded-xl border bg-background p-4 flex flex-col justify-between">
                     <div className="p-4">
                       <div className="w-full h-[140px] flex items-center justify-center bg-muted rounded-xl overflow-hidden">
