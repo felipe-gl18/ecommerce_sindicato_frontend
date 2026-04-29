@@ -13,13 +13,16 @@ import {
   AlertDialogTrigger,
 } from "../../../../components/ui/alert-dialog";
 import { useAuth } from "../../../../contexts/AuthContext";
+import { useNavigate } from "react-router-dom";
 
 export default function DeleteAccount() {
+  const navigate = useNavigate();
   const { logout, deleteAccount, loading } = useAuth();
 
   const handleDeleteAccount = async () => {
     await deleteAccount();
     await logout();
+    navigate("/auth/login");
   };
 
   return (
