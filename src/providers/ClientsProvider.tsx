@@ -1,6 +1,7 @@
 import { useCallback, useState } from "react";
 import { ClientsContext, type Client } from "../contexts/ClientsContext";
 import { apiFetch } from "../lib/api";
+import { toast } from "sonner";
 
 export default function ClientsProvider({
   children,
@@ -13,14 +14,14 @@ export default function ClientsProvider({
 
   const refreshClients = useCallback(async () => {
     try {
-      const response = await apiFetch<Client[]>(`/users/clients`);
+      const response = await apiFetch<Client[]>(`/users/clients`, {}, (error) =>
+        toast.error(error.message),
+      );
       setClients(
         response.map((item) => {
           return { ...item, name: item.username };
         }),
       );
-    } catch (err) {
-      console.error("ERROR SEARCHING CLIENTS:", err);
     } finally {
       setIsLoading(false);
     }

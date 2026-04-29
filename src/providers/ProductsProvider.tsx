@@ -24,10 +24,10 @@ export default function ProductsProvider({
     try {
       const response = await apiFetch<Product[]>(
         `/products/${user?.storeSlug}`,
+        {},
+        (error) => toast.error(error.message),
       );
       setProducts(response);
-    } catch (err) {
-      console.error("ERRO AO BUSCAR PRODUTOS:", err);
     } finally {
       setIsLoading(false);
     }
@@ -121,10 +121,10 @@ export default function ProductsProvider({
       try {
         const response = await apiFetch<Product>(
           `/products/${user?.storeSlug}/${productId}`,
+          {},
+          (error) => toast.error(error.message),
         );
         setSelectedProduct(response);
-      } catch (err) {
-        console.error("ERRO AO BUSCAR PRODUTOS:", err);
       } finally {
         setIsLoading(false);
       }

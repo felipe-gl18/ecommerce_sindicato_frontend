@@ -1,6 +1,7 @@
 import { useCallback, useState } from "react";
 import { OrdersContext, type Order } from "../contexts/OrdersContext";
 import { apiFetch } from "../lib/api";
+import { toast } from "sonner";
 
 export default function OrdersProvider({
   children,
@@ -13,14 +14,16 @@ export default function OrdersProvider({
 
   const refreshOrders = useCallback(async () => {
     try {
-      const response = await apiFetch<Order[]>(`/orders/seller-orders`);
+      const response = await apiFetch<Order[]>(
+        `/orders/seller-orders`,
+        {},
+        (error) => toast.error(error.message),
+      );
       setOrders(
         response.map((item) => {
           return { ...item, name: item.id?.slice(0, 6) };
         }),
       );
-    } catch (err) {
-      console.error("ERRO AO BUSCAR ORDENS:", err);
     } finally {
       setIsLoading(false);
     }
@@ -31,11 +34,10 @@ export default function OrdersProvider({
     try {
       const response = await apiFetch<Order>(
         `/orders/seller-orders/${orderId}`,
+        {},
+        (error) => toast.error(error.message),
       );
-      console.log(response);
       setSelectedOrder(response);
-    } catch (err) {
-      console.error("ERRO AO BUSCAR PRODUTOS:", err);
     } finally {
       setIsLoading(false);
     }

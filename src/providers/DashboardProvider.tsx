@@ -5,6 +5,7 @@ import {
   type DashboardProducts,
 } from "../contexts/DashboardContext";
 import { apiFetch } from "../lib/api";
+import { toast } from "sonner";
 
 export default function DashboardProvider({
   children,
@@ -18,10 +19,12 @@ export default function DashboardProvider({
 
   const refreshProducts = useCallback(async () => {
     try {
-      const response = await apiFetch<DashboardProducts>(`/dashboard/products`);
+      const response = await apiFetch<DashboardProducts>(
+        `/dashboard/products`,
+        {},
+        (error) => toast.error(error.message),
+      );
       setProducts(response);
-    } catch (err) {
-      console.error("ERRO AO BUSCAR PRODUTOS:", err);
     } finally {
       setIsLoading(false);
     }
@@ -29,10 +32,12 @@ export default function DashboardProvider({
 
   const refreshOrders = useCallback(async () => {
     try {
-      const response = await apiFetch<DashboardOrders>(`/dashboard/orders`);
+      const response = await apiFetch<DashboardOrders>(
+        `/dashboard/orders`,
+        {},
+        (error) => toast.error(error.message),
+      );
       setOrders(response);
-    } catch (err) {
-      console.error("ERRO AO BUSCAR ORDEMS:", err);
     } finally {
       setIsLoading(false);
     }
