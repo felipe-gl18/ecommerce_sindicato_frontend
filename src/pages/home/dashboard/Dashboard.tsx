@@ -11,21 +11,27 @@ import {
 } from "lucide-react";
 import MetricCard from "../../../components/MetricCard";
 import { Spinner } from "../../../components/ui/spinner";
+import ProductsNotFound from "../products/components/ProductsNotFound";
 
 export default function Dashboard() {
-  const { products, orders, refreshOrders, refreshProducts } = useDashboard();
+  const { products, orders, refreshOrders, refreshProducts, isLoading } =
+    useDashboard();
 
   useEffect(() => {
     refreshOrders();
     refreshProducts();
   }, [refreshOrders, refreshProducts]);
 
-  if (!products || !orders) {
+  if (isLoading) {
     return (
       <div className="w-full flex items-center justify-center">
         <Spinner className="size-8" />
       </div>
     );
+  }
+
+  if (!products && !orders) {
+    return <ProductsNotFound />;
   }
 
   return (
