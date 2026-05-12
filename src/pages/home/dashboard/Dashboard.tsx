@@ -10,6 +10,7 @@ import {
   Warehouse,
 } from "lucide-react";
 import MetricCard from "../../../components/MetricCard";
+import { Spinner } from "../../../components/ui/spinner";
 
 export default function Dashboard() {
   const { products, orders, refreshOrders, refreshProducts } = useDashboard();
@@ -18,6 +19,14 @@ export default function Dashboard() {
     refreshOrders();
     refreshProducts();
   }, [refreshOrders, refreshProducts]);
+
+  if (!products || !orders) {
+    return (
+      <div className="w-full flex items-center justify-center">
+        <Spinner className="size-8" />
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-6 p-6">
