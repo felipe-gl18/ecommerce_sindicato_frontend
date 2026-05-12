@@ -80,8 +80,8 @@ export default function RegisterForm() {
   const values = form.watch();
 
   async function onSubmit(data: z.infer<typeof registerFormSchema>) {
-    const result = await register(data);
-    if (result.isSelling) return navigate("/payment");
+    await register(data);
+    if (data.isSelling) return navigate("/payment");
     return navigate("home");
   }
 
