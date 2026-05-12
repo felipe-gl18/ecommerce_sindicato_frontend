@@ -11,7 +11,9 @@ export default function HomeLayout() {
       <HomeSidebar />
       <main className="flex w-full">
         <SidebarTrigger />
-        <Outlet />
+        <div className="w-full h-full flex justify-center items-center">
+          <Outlet />
+        </div>
       </main>
     </SidebarProvider>
   );
