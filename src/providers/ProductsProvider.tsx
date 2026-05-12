@@ -16,7 +16,7 @@ export default function ProductsProvider({
 }) {
   const { user } = useAuth();
 
-  const [products, setProducts] = useState<Product[]>([]);
+  const [products, setProducts] = useState<Product[] | null>(null);
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
@@ -31,7 +31,7 @@ export default function ProductsProvider({
     } finally {
       setIsLoading(false);
     }
-  }, [user?.storeSlug]);
+  }, [user]);
 
   const addProduct = useCallback(
     async (

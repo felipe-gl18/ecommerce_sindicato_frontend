@@ -25,10 +25,10 @@ export type UpdateProduct = {
 };
 
 type ProductsContextType = {
-  products: Product[];
+  products: Product[] | null;
   selectedProduct: Product | null;
   isLoading: boolean;
-  setProducts: React.Dispatch<React.SetStateAction<Product[]>>;
+  setProducts: React.Dispatch<React.SetStateAction<Product[] | null>>;
   refreshProducts: () => Promise<void>;
   refreshProduct: (productId: string) => Promise<void>;
   addProduct: (
