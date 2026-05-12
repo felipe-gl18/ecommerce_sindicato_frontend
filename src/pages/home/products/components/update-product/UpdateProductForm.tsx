@@ -18,6 +18,7 @@ const updateProductFormSchema = z.object({
     .max(36, "Description must be at most 36 characters"),
   stock: z.number().min(1, "Stock must be at least 1"),
   price: z.number().min(1, "Price must be at leat 1"),
+  weight: z.number().min(1, "Weight must be at least 1kg"),
   file: z.any().optional(),
 });
 

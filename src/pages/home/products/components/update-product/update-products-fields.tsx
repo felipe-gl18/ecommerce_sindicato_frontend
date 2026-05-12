@@ -1,4 +1,9 @@
-import { DollarSignIcon, FileTextIcon, PackageIcon } from "lucide-react";
+import {
+  DollarSignIcon,
+  FileTextIcon,
+  PackageIcon,
+  WeightIcon,
+} from "lucide-react";
 
 type FieldType = "input" | "number" | "file";
 
@@ -44,6 +49,18 @@ export const update_products_fields: Field[] = [
     },
     icon: (
       <DollarSignIcon className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4" />
+    ),
+    type: "number",
+  },
+  {
+    name: "weight",
+    label: "Weight",
+    inputProps: {
+      type: "number",
+      placeholder: "120kg",
+    },
+    icon: (
+      <WeightIcon className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4" />
     ),
     type: "number",
   },

@@ -18,7 +18,8 @@ const addProductFormSchema = z.object({
     .min(12, "Description must be at least 12 characters")
     .max(36, "Description must be at most 36 characters"),
   stock: z.number().min(1, "Stock must be at least 1"),
-  price: z.number().min(1, "Price must be at leat 1"),
+  price: z.number().min(1, "Price must be at least 1"),
+  weight: z.number().min(1, "Weight must be at least 1kg"),
   file: z.any().optional(),
 });
 
@@ -39,6 +40,7 @@ export default function AddProductForm({
       description: "",
       stock: 100,
       price: 10,
+      weight: 1,
       file: undefined,
     },
   });
