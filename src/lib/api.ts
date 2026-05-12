@@ -32,6 +32,8 @@ export async function apiFetch<T>(
         (data as any)?.error ||
         `Request failed with status ${response.status}`;
       const error = new Error(message);
+      if (error.message === "Payment account not connected")
+        window.location.href = "/home/payment-provider-not-found";
       if (onFeedback) {
         onFeedback(error); // chama a função de feedback
       }
