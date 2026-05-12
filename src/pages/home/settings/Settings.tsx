@@ -5,7 +5,7 @@ import RequestPasswordChange from "./components/RequestPasswordChange";
 
 export default function Settings() {
   return (
-    <div className="w-full text-start py-12 space-y-8">
+    <div className="w-full h-full text-start py-12 space-y-8">
       <div>
         <SectionSeparator
           label="Account"

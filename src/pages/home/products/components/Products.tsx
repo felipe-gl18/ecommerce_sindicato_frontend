@@ -15,7 +15,7 @@ export default function Products() {
   if (products.length == 0) return <ProductsNotFound />;
 
   return (
-    <div className="w-full flex justify-center  container py-10 px-6">
+    <div className="w-full h-full flex justify-center  container py-10 px-6">
       <DataTable columns={productsColumns} data={products} />
     </div>
   );
