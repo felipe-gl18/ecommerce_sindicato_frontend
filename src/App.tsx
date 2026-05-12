@@ -22,6 +22,7 @@ import DashboardProvider from "./providers/DashboardProvider";
 import Settings from "./pages/home/settings/Settings";
 import RouteNotFound from "./components/RouteNotFound";
 import RecoverPassword from "./pages/recover-password/RecoverPassword";
+import PaymentProviderNotFound from "./components/PaymentProviderNotFound";
 
 function App() {
   return (
@@ -60,6 +61,10 @@ function App() {
                           <Route path="clients/:id" element={<Products />} />
                           <Route path="my-store" element={<Store />} />
                           <Route path="settings" element={<Settings />} />
+                          <Route
+                            path="payment-provider-not-found"
+                            element={<PaymentProviderNotFound />}
+                          />
                         </Route>
                         <Route
                           path="/recover-password/:token"
