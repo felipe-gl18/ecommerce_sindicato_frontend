@@ -8,6 +8,7 @@ import {
   DollarSignIcon,
   MailIcon,
   UserIcon,
+  WeightIcon,
 } from "lucide-react";
 import { Button } from "../../../components/ui/button";
 import { Link } from "react-router-dom";
@@ -87,6 +88,28 @@ export const ordersColumns: ColumnDef<Order>[] = [
       return (
         <div className="text-left font-medium">{date.toLocaleString()}</div>
       );
+    },
+  },
+  {
+    accessorKey: "weight",
+    header: ({ column }) => {
+      return (
+        <div className="text-right">
+          <Button
+            variant="ghost"
+            onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
+            className="p-0"
+          >
+            <WeightIcon className="h-4 w-4 text-gray-400" />
+            Weight
+            <ArrowUpDown className="ml-2 h-4 w-4" />
+          </Button>
+        </div>
+      );
+    },
+    cell: ({ row }) => {
+      const weight = parseFloat(row.getValue("weight"));
+      return <div className="text-right font-medium">{weight}kg</div>;
     },
   },
   {
