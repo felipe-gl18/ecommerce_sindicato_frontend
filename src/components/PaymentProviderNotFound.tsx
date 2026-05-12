@@ -7,11 +7,11 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from "./ui/empty";
-import { Button } from "./ui/button";
-import { useModal } from "../contexts/ModalContext";
+import PaymentProviderWrapper from "../pages/home/settings/components/PaymentProviderWrapper";
+import { useNavigate } from "react-router-dom";
 
 export default function PaymentProviderNotFound() {
-  const { openModal } = useModal();
+  const navigate = useNavigate();
   return (
     <Empty>
       <EmptyHeader>
@@ -25,9 +25,9 @@ export default function PaymentProviderNotFound() {
         </EmptyDescription>
       </EmptyHeader>
       <EmptyContent>
-        <Button onClick={() => openModal("paymentProvider")}>
-          Add payment provider
-        </Button>
+        <PaymentProviderWrapper
+          options={{ onSuccess: () => navigate("/home") }}
+        />
       </EmptyContent>
     </Empty>
   );

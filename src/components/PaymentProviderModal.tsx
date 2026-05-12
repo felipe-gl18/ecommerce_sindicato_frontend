@@ -9,8 +9,12 @@ import {
 
 export default function PaymentProviderModal({
   onClose,
+  options,
 }: {
   onClose: () => void;
+  options?: {
+    onSuccess?: (param?: string) => void;
+  };
 }) {
   return (
     <Dialog open onOpenChange={onClose}>
@@ -23,7 +27,7 @@ export default function PaymentProviderModal({
             </DialogDescription>
           </div>
         </DialogHeader>
-        <PaymentProviderForm />
+        <PaymentProviderForm options={options} />
       </DialogContent>
     </Dialog>
   );

@@ -27,7 +27,13 @@ const paymentProviderSchema = z.object({
   apiKey: z.string().min(10, "Please provider a valid API KEY"),
 });
 
-export default function PaymentProviderForm() {
+export default function PaymentProviderForm({
+  options,
+}: {
+  options?: {
+    onSuccess?: () => void;
+  };
+}) {
   const { closeModal } = useModal();
   const { addPaymentProvider } = usePaymentProvider();
 
@@ -43,7 +49,7 @@ export default function PaymentProviderForm() {
 
   async function onSubmit(data: z.infer<typeof paymentProviderSchema>) {
     try {
-      await addPaymentProvider(data);
+      await addPaymentProvider(data, options);
       closeModal();
     } catch (error) {
       if (error instanceof Error) console.log(error);

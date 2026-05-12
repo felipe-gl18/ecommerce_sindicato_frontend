@@ -18,17 +18,26 @@ export default function PaymentProviderProvider({
     setActive(response.active);
   }, []);
 
-  const addPaymentProvider = useCallback(async (data: PaymentProvider) => {
-    await apiFetch(
-      "/payment-provider/seller-payment-account",
-      {
-        method: "POST",
-        body: JSON.stringify(data),
+  const addPaymentProvider = useCallback(
+    async (
+      data: PaymentProvider,
+      options?: {
+        onSuccess?: (param?: string) => void;
       },
-      (error) => toast.error(error.message),
-    );
-    toast.success("Payment provider registered!");
-  }, []);
+    ) => {
+      await apiFetch(
+        "/payment-provider/seller-payment-account",
+        {
+          method: "POST",
+          body: JSON.stringify(data),
+        },
+        (error) => toast.error(error.message),
+      );
+      toast.success("Payment provider registered!");
+      options?.onSuccess?.();
+    },
+    [],
+  );
 
   return (
     <PaymentProviderContext.Provider

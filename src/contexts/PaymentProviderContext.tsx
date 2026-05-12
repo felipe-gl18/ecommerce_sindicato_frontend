@@ -8,7 +8,12 @@ export type PaymentProvider = {
 type PaymentProviderContext = {
   active: boolean;
   handleActive: () => Promise<void>;
-  addPaymentProvider: (data: PaymentProvider) => Promise<void>;
+  addPaymentProvider: (
+    data: PaymentProvider,
+    options?: {
+      onSuccess?: () => void;
+    },
+  ) => Promise<void>;
 };
 
 export const PaymentProviderContext = createContext<PaymentProviderContext>({

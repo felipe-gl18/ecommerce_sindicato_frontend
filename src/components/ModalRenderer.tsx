@@ -20,7 +20,9 @@ export default function ModalRenderer({
 }) {
   switch (modal.type) {
     case "paymentProvider":
-      return <PaymentProviderModal onClose={closeModal} />;
+      return (
+        <PaymentProviderModal onClose={closeModal} options={modal.options} />
+      );
 
     case "addProduct":
       return <AddProductModal onClose={closeModal} options={modal.options} />;
