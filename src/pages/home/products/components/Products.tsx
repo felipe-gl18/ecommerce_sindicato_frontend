@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { useProducts } from "../../../../contexts/ProductsContext";
-import NoProductsFound from "./NoProductsFound";
+import ProductsNotFound from "./ProductsNotFound";
 import { DataTable } from "../../../../components/DataTable";
 import { productsColumns } from "../columns";
 
@@ -12,7 +12,7 @@ export default function Products() {
   }, [refreshProducts]);
 
   if (isLoading) return <div>Loading...</div>;
-  if (products.length == 0) return <NoProductsFound />;
+  if (products.length == 0) return <ProductsNotFound />;
 
   return (
     <div className="w-full flex justify-center  container py-10 px-6">
