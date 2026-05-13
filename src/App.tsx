@@ -1,28 +1,51 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+
 import RegisterForm from "./pages/auth/components/register-form/RegisterForm";
 import LoginForm from "./pages/auth/components/login-form/LoginForm";
-import HomeLayout from "./pages/home/layout/HomeLayout";
+
 import Home from "./pages/home/Home";
+
 import AuthLayout from "./pages/auth/layout/AuthLayout";
+
 import Payment from "./pages/payment/Payment";
-import { ProtectedRoute } from "./pages/home/ProtectedRoute";
+
+import { ClientProtectedRoute } from "./guards/ClientProtectedRoute";
+import { SellerProtectedRoute } from "./guards/SellerProtectedRoute";
+
 import Products from "./pages/home/products/components/Products";
+
 import ProductsProvider from "./providers/ProductsProvider";
 import AuthProvider from "./providers/AuthProvider";
+
 import { ModalProvider } from "./providers/ModalProvider";
+
 import ProductDetails from "./pages/home/products/components/ProductDetails";
+
 import PaymentProviderProvider from "./providers/PaymentProviderProvider";
-import Store from "./pages/home/store/Store";
+
 import OrdersProvider from "./providers/OrdersProvider";
 import Orders from "./pages/home/orders/components/Orders";
+
 import ClientsProvider from "./providers/ClientsProvider";
 import Clients from "./pages/home/clients/components/Clients";
+
 import OrderDetails from "./pages/home/orders/components/OrderDetails";
+
 import DashboardProvider from "./providers/DashboardProvider";
+
 import Settings from "./pages/home/settings/Settings";
+
 import RouteNotFound from "./components/RouteNotFound";
+
 import RecoverPassword from "./pages/recover-password/RecoverPassword";
+
 import PaymentProviderNotFound from "./components/PaymentProviderNotFound";
+import Store from "./pages/home/store/Store";
+import StoreProvider from "./providers/StoreProvider";
+import StoreProductDetail from "./pages/client/components/StoreProductDetail";
+import HomeLayout from "./pages/home/layout/HomeLayout";
+import ClientLayout from "./pages/client/layout/ClientLayout";
+import ClientStore from "./pages/client/ClientStore";
 
 function App() {
   return (
@@ -32,49 +55,82 @@ function App() {
           <OrdersProvider>
             <ClientsProvider>
               <DashboardProvider>
-                <ModalProvider>
-                  <BrowserRouter>
-                    <Routes>
-                      <Route>
+                <StoreProvider>
+                  <ModalProvider>
+                    <BrowserRouter>
+                      <Routes>
+                        {/* AUTH ROUTES */}
                         <Route path="/auth" element={<AuthLayout />}>
                           <Route path="register" element={<RegisterForm />} />
                           <Route path="login" element={<LoginForm />} />
                         </Route>
+
+                        {/* PUBLIC ROUTES */}
                         <Route path="/payment" element={<Payment />} />
+
+                        <Route
+                          path="/recover-password/:token"
+                          element={<RecoverPassword />}
+                        />
+
+                        {/* CLIENT ROUTES */}
+                        <Route
+                          path="/store/:storeSlug"
+                          element={
+                            <ClientProtectedRoute>
+                              <ClientLayout />
+                            </ClientProtectedRoute>
+                          }
+                        >
+                          <Route index element={<ClientStore />} />
+                          <Route
+                            path="products/:id"
+                            element={<StoreProductDetail />}
+                          />
+                        </Route>
+
+                        {/* SELLER ROUTES */}
                         <Route
                           path="/home"
                           element={
-                            <ProtectedRoute>
+                            <SellerProtectedRoute>
                               <HomeLayout />
-                            </ProtectedRoute>
+                            </SellerProtectedRoute>
                           }
                         >
                           <Route index element={<Home />} />
+
                           <Route path="products" element={<Products />} />
+
                           <Route
                             path="products/:id"
                             element={<ProductDetails />}
                           />
+
                           <Route path="orders" element={<Orders />} />
+
                           <Route path="orders/:id" element={<OrderDetails />} />
+
                           <Route path="clients" element={<Clients />} />
+
                           <Route path="clients/:id" element={<Products />} />
+
                           <Route path="my-store" element={<Store />} />
+
                           <Route path="settings" element={<Settings />} />
+
                           <Route
                             path="payment-provider-not-found"
                             element={<PaymentProviderNotFound />}
                           />
                         </Route>
-                        <Route
-                          path="/recover-password/:token"
-                          element={<RecoverPassword />}
-                        />
+
+                        {/* 404 */}
                         <Route path="*" element={<RouteNotFound />} />
-                      </Route>
-                    </Routes>
-                  </BrowserRouter>
-                </ModalProvider>
+                      </Routes>
+                    </BrowserRouter>
+                  </ModalProvider>
+                </StoreProvider>
               </DashboardProvider>
             </ClientsProvider>
           </OrdersProvider>
