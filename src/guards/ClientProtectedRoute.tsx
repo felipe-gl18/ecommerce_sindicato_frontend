@@ -3,6 +3,7 @@
 import { Navigate } from "react-router-dom";
 import { useEffect } from "react";
 import { useAuth } from "../contexts/AuthContext";
+import { Spinner } from "../components/ui/spinner";
 
 type Props = {
   children: React.ReactNode;
@@ -15,11 +16,14 @@ export function ClientProtectedRoute({ children }: Props) {
     refreshUser();
   }, [refreshUser]);
 
-  if (loading) {
-    return <div>Loading...</div>;
-  }
+  if (!user && loading)
+    return (
+      <div className="w-full h-screen flex justify-center items-center">
+        <Spinner className="size-8" />
+      </div>
+    );
 
-  if (!user) {
+  if (!user && !loading) {
     return <Navigate to="/auth/login" replace />;
   }
 

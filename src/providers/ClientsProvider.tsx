@@ -9,7 +9,6 @@ export default function ClientsProvider({
   children: React.ReactNode;
 }) {
   const [clients, setClients] = useState<Client[]>([]);
-  const [selectedClient, setSelectedClient] = useState<Client | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
   const refreshClients = useCallback(async () => {
@@ -29,7 +28,7 @@ export default function ClientsProvider({
 
   return (
     <ClientsContext.Provider
-      value={{ clients, selectedClient, isLoading, setClients, refreshClients }}
+      value={{ clients, isLoading, setClients, refreshClients }}
     >
       {children}
     </ClientsContext.Provider>

@@ -8,6 +8,7 @@ export type Buyer = {
 };
 
 type OrdersItemProduct = {
+  name: string;
   image: string;
 };
 
@@ -26,6 +27,7 @@ export type Order = {
   status: OrderStatus;
   total: number;
   buyer: Buyer;
+  weight: number;
   createdAt: string;
   items: OrdersItem[];
 };

@@ -1,15 +1,17 @@
 import { Button } from "../../../components/ui/button";
 import { Card, CardContent } from "../../../components/ui/card";
-import { Boxes, ShoppingCart, Weight } from "lucide-react";
+import { Boxes, ShoppingCart, Weight, Minus, Plus } from "lucide-react";
 import { useStore } from "../../../contexts/StoreContext";
 import { useParams } from "react-router-dom";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Spinner } from "../../../components/ui/spinner";
 
 export default function StoreProductDetail() {
   const { storeSlug, id } = useParams();
 
-  const { refreshProduct, selectedProduct } = useStore();
+  const { refreshProduct, selectedProduct, addProductToCart } = useStore();
+
+  const [quantity, setQuantity] = useState(1);
 
   useEffect(() => {
     refreshProduct(storeSlug!, id!);
@@ -22,6 +24,18 @@ export default function StoreProductDetail() {
       </div>
     );
 
+  const increaseQuantity = () => {
+    if (quantity < selectedProduct.stock) {
+      setQuantity((prev) => prev + 1);
+    }
+  };
+
+  const decreaseQuantity = () => {
+    if (quantity > 1) {
+      setQuantity((prev) => prev - 1);
+    }
+  };
+
   return (
     <div className="min-h-screen bg-white px-12 py-10">
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 lg:grid-cols-2">
@@ -29,7 +43,7 @@ export default function StoreProductDetail() {
         <Card className="overflow-hidden border-none shadow-none">
           <CardContent className="flex h-[650px] items-center justify-center rounded-3xl bg-[#F5F5F5] p-10">
             <img
-              src={selectedProduct?.image}
+              src={selectedProduct.image}
               alt="Product"
               className="
                 h-full
@@ -51,30 +65,66 @@ export default function StoreProductDetail() {
 
           {/* TITLE */}
           <h1 className="text-5xl font-bold tracking-tight text-black">
-            {selectedProduct?.name}
+            {selectedProduct.name}
           </h1>
 
           {/* DESCRIPTION */}
           <p className="mt-6 max-w-xl text-base leading-relaxed text-gray-600">
-            {selectedProduct?.description}
+            {selectedProduct.description}
           </p>
 
           {/* PRICE */}
           <div className="mt-8 flex items-center gap-4">
             <span className="text-4xl font-bold text-black">
-              R$ {selectedProduct?.price.toFixed(2)}
+              R$ {selectedProduct.price.toFixed(2)}
             </span>
 
             <span
-              className={`rounded-full  px-3 py-1 text-sm font-medium ${selectedProduct?.stock > 0 ? "bg-green-100 text-green-700" : "bg-red-100 text-red-700"}`}
+              className={`rounded-full px-3 py-1 text-sm font-medium ${
+                selectedProduct.stock > 0
+                  ? "bg-green-100 text-green-700"
+                  : "bg-red-100 text-red-700"
+              }`}
             >
-              {selectedProduct!.stock > 0 ? "In stock" : "Sold out"}
+              {selectedProduct.stock > 0 ? "In stock" : "Sold out"}
             </span>
           </div>
 
           {/* ACTIONS */}
           <div className="mt-10 flex items-center gap-4">
-            <Button className="h-12 px-8 rounded-xl text-sm font-semibold">
+            {/* QUANTITY SELECTOR */}
+            <div className="flex items-center rounded-xl border">
+              <button
+                className="flex h-12 w-12 items-center justify-center"
+                onClick={decreaseQuantity}
+              >
+                <Minus className="h-4 w-4" />
+              </button>
+
+              <span className="w-12 text-center font-semibold">{quantity}</span>
+
+              <button
+                className="flex h-12 w-12 items-center justify-center"
+                onClick={increaseQuantity}
+              >
+                <Plus className="h-4 w-4" />
+              </button>
+            </div>
+
+            <Button
+              className="h-12 px-8 rounded-xl text-sm font-semibold"
+              onClick={() =>
+                addProductToCart({
+                  name: selectedProduct.name,
+                  description: selectedProduct.description,
+                  productId: selectedProduct.id,
+                  image: selectedProduct.image,
+                  price: selectedProduct.price,
+                  quantity,
+                })
+              }
+              disabled={selectedProduct.stock <= 0}
+            >
               <ShoppingCart className="mr-2 h-4 w-4" />
               Add to Cart
             </Button>

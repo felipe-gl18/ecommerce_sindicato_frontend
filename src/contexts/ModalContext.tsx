@@ -6,6 +6,7 @@ export type ModalType =
   | "updateProduct"
   | "addProduct"
   | "updateStore"
+  | "updateProfile"
   | null;
 
 type modalContextType = {

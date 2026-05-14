@@ -14,7 +14,7 @@ export type Product = {
 export type AddProduct = {
   name: string;
   description: string;
-  weight: string;
+  weight: number;
   stock: number;
   price: number;
 };
@@ -22,7 +22,7 @@ export type AddProduct = {
 export type UpdateProduct = {
   name: string;
   description: string;
-  weight: string;
+  weight: number;
   stock: number;
   price: number;
 };

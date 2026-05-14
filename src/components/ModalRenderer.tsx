@@ -1,4 +1,5 @@
 import type { ModalType } from "../contexts/ModalContext";
+import UpdateProfileModal from "../pages/client/components/update-profile/UpdateProfileModal";
 import AddProductModal from "../pages/home/products/components/add-product/AddProductModal";
 import UpdateProductModal from "../pages/home/products/components/update-product/UpdateProductModal";
 import UpdateStoreModal from "../pages/home/store/update-store/UpdateStoreModal";
@@ -38,6 +39,9 @@ export default function ModalRenderer({
 
     case "updateStore":
       return <UpdateStoreModal onClose={closeModal} />;
+
+    case "updateProfile":
+      return <UpdateProfileModal onClose={closeModal} />;
 
     default:
       return null;

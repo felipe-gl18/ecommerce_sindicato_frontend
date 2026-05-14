@@ -16,11 +16,8 @@ export function Products() {
   return (
     <div className="grid grid-cols-4 gap-4 px-12 py-6">
       {products?.map((product) => (
-        <Link to={`products/${product.id}`}>
-          <Card
-            className="relative mx-auto w-full max-w-sm pt-0"
-            key={product.id}
-          >
+        <Link to={`products/${product.id}`} key={product.id}>
+          <Card className="relative mx-auto w-full max-w-sm pt-0">
             <div className="w-full h-[320px] flex items-center justify-center bg-[#F5F5F5] rounded-t-xl overflow-hidden group">
               <img
                 src={product.image}

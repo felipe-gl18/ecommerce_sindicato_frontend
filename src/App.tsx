@@ -46,6 +46,10 @@ import StoreProductDetail from "./pages/client/components/StoreProductDetail";
 import HomeLayout from "./pages/home/layout/HomeLayout";
 import ClientLayout from "./pages/client/layout/ClientLayout";
 import ClientStore from "./pages/client/ClientStore";
+import Cart from "./pages/client/components/Cart";
+import ClientSettings from "./pages/client/components/ClientSettings";
+import ClientOrders from "./pages/client/components/ClientOrders";
+import Contact from "./pages/client/components/Contact";
 
 function App() {
   return (
@@ -87,6 +91,10 @@ function App() {
                             path="products/:id"
                             element={<StoreProductDetail />}
                           />
+                          <Route path="cart" element={<Cart />} />
+                          <Route path="settings" element={<ClientSettings />} />
+                          <Route path="orders" element={<ClientOrders />} />
+                          <Route path="contact" element={<Contact />} />
                         </Route>
 
                         {/* SELLER ROUTES */}

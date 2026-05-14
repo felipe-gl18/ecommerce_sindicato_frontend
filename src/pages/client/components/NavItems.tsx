@@ -21,10 +21,6 @@ export default function NavItems() {
           <Link to="/store/pitonic-store">Home</Link>
         </li>
 
-        <li className={navItemStyle(currentPath === "about")}>
-          <Link to="/store/pitonic-store/about">About Us</Link>
-        </li>
-
         <li className={navItemStyle(currentPath === "contact")}>
           <Link to="/store/pitonic-store/contact">Contact</Link>
         </li>

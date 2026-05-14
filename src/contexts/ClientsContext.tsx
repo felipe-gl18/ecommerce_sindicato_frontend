@@ -12,7 +12,6 @@ export type Client = {
 
 type ClientsContextType = {
   clients: Client[];
-  selectedClient: Client | null;
   isLoading: boolean;
   setClients: React.Dispatch<React.SetStateAction<Client[]>>;
   refreshClients: () => Promise<void>;
@@ -20,7 +19,6 @@ type ClientsContextType = {
 
 export const ClientsContext = createContext<ClientsContextType>({
   clients: [],
-  selectedClient: null,
   isLoading: true,
   setClients: () => {},
   refreshClients: async () => {},

@@ -13,13 +13,7 @@ export default function LogoutButton() {
   };
 
   return (
-    <Button
-      disabled={loading}
-      variant="ghost"
-      size="sm"
-      className=""
-      onClick={handleLogout}
-    >
+    <Button disabled={loading} variant="ghost" size="sm" onClick={handleLogout}>
       <LogOutIcon />
       {loading ? "Logging out..." : "Logout"}
     </Button>
